@@ -33,6 +33,11 @@ PCB getHighestPriority(vector<PCB>& readyQueue) {
                         });
 }
 
+// convert P# -> #
+auto idNumber = [](const PCB& p) {
+    return stoi(p.id.substr(1));
+};
+
 
 
 void cpuScheduler(vector<PCB> processes, int time_quantum) {
@@ -161,8 +166,8 @@ void cpuScheduler(vector<PCB> processes, int time_quantum) {
 
     // need to sort proccesses first by p1 - p6
     sort(processes.begin(), processes.end(),
-     [](const PCB& a, const PCB& b) {
-         return a.id < b.id;
+     [&](const PCB& a, const PCB& b) {
+         return idNumber(a) < idNumber(b);
      });
 
     cout << "\nTurnaround Time" << endl;
